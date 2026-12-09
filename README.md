@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Théo Alasseur-Dejoie
 
-## Getting Started
+Site personnel : contrôle interne, risques & data.
+En ligne sur [portofolio-phi-rosy.vercel.app](https://portofolio-phi-rosy.vercel.app).
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Next.js 16 (App Router, pages statiques), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lenis (défilement fluide), police auto-hébergée Hanken Grotesk, PWA.
+
+## Mettre à jour le contenu
+
+Tout le contenu est dans **`src/lib/data.ts`** : projets, expériences, formations, compétences, langues, certifications, centres d'intérêt, coordonnées et risques de la matrice.
+Aucune page n'a besoin d'être modifiée pour ajouter un projet ou une expérience.
+
+- `featured: true` sur un projet le place en grand sur la page Projets et sur l'accueil.
+- `current: true` sur une expérience ou une formation affiche « En cours ».
+- `githubUrl` / `demoUrl` sur un projet affichent les boutons « Voir le code » / « Voir la présentation ».
+- `risks` alimente la matrice des risques de l'accueil (probabilité et impact de 1 à 5).
+
+## Structure
+
+```
+src/
+  app/
+    page.tsx              Accueil
+    projets/page.tsx      Projets
+    competences/page.tsx  Compétences, langues, certifications
+    parcours/page.tsx     Expériences, formations, centres d'intérêt
+    contact/page.tsx      Contact
+    layout.tsx            Navigation, pied de page, métadonnées
+    globals.css           Couleurs, typographie, boutons, panneaux
+  components/
+    RiskMatrix.tsx        Matrice des risques interactive
+    ControlPipeline.tsx   Méthode en 4 étapes
+    ProjectVisual.tsx     Illustrations des projets
+    Navigation.tsx  Footer.tsx  PageTransition.tsx  SmoothScroll.tsx
+  lib/data.ts             Tout le contenu
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Lancer en local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # vérifie que tout compile
+```

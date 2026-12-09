@@ -1,58 +1,16 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ReactNode } from 'react';
 
-interface PageTransitionProps {
-  children: ReactNode;
+/** Conteneur commun des pages : laisse la place à la barre de navigation. */
+export function PageTransition({ children }: { children: ReactNode }) {
+  return <div className="min-h-screen pt-28 md:pt-36">{children}</div>;
 }
 
-const pageVariants = {
-  initial: {
-    opacity: 0,
-    y: 20,
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut" as const,
-      staggerChildren: 0.1,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -20,
-    transition: {
-      duration: 0.3,
-    },
-  },
-};
-
-export function PageTransition({ children }: PageTransitionProps) {
+/** En-tête de page intérieure : titre + chapeau, aligné à gauche. */
+export function PageHeader({ title, intro }: { title: string; intro?: string }) {
   return (
-    <motion.div
-      variants={pageVariants}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      className="min-h-screen pt-24"
-    >
-      {children}
-    </motion.div>
+    <header className="mx-auto mb-14 grid max-w-6xl gap-6 px-6 md:mb-20 md:grid-cols-[1fr_1fr] md:items-end">
+      <h1 className="text-[clamp(3rem,8vw,6rem)] leading-[0.95]">{title}</h1>
+      {intro && <p className="max-w-[52ch] text-lg text-ink-2">{intro}</p>}
+    </header>
   );
 }
-
-// Section animation wrapper
-export const sectionVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut" as const,
-    },
-  },
-};

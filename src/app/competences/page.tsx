@@ -1,251 +1,98 @@
-'use client';
+import type { Metadata } from 'next';
+import { skillGroups, languages, certifications } from '@/lib/data';
+import { PageTransition, PageHeader } from '@/components/PageTransition';
 
-import { motion } from 'framer-motion';
-import { 
-  Database, 
-  Code2, 
-  BarChart3,
-  Zap,
-  Users,
-  Brain,
-  PieChart,
-  Table2,
-  Workflow,
-  MessageSquare,
-  Layout,
-  TrendingUp,
-  Sparkles
-} from 'lucide-react';
-import { skills, certifications, interests } from '@/lib/data';
-import { PageTransition } from '@/components/PageTransition';
-
-const skillIcons: Record<string, React.ElementType> = {
-  'Python': Code2,
-  'SQL': Database,
-  'Power BI': BarChart3,
-  'Excel': Table2,
-  'Dataiku': Brain,
-  'Google Analytics': TrendingUp,
-  'Business Analytics': PieChart,
-  'Data Visualisation': BarChart3,
-  'Airtable': Table2,
-  'Notion': Layout,
-  'Zapier': Zap,
-  'Hubspot': MessageSquare,
-  'Cursor': Sparkles,
-  'ChatGPT': Brain,
-  'Next.js': Code2,
-  'Tailwind CSS': Code2,
-  'Leadership': Users,
-  'Gestion de crise': Zap,
-  'Communication': MessageSquare,
-  'Coordination d\'équipe': Users
-};
-
-const categoryLabels: Record<string, { label: string; color: string; description: string }> = {
-  data: { label: 'Data & BI', color: 'var(--accent-primary)', description: 'Analyse et visualisation de données' },
-  analytics: { label: 'Analytics', color: 'var(--accent-secondary)', description: 'Tracking et mesure de performance' },
-  nocode: { label: 'No-Code & Automation', color: '#ffd93d', description: 'Outils d\'automatisation et productivité' },
-  frontend: { label: 'Dev & IA', color: '#c084fc', description: 'Développement assisté par IA' },
-  soft: { label: 'Soft Skills', color: '#ff6b6b', description: 'Compétences humaines et managériales' }
-};
+export const metadata: Metadata = { title: 'Compétences' };
 
 export default function CompetencesPage() {
-  const groupedSkills = skills.reduce((acc, skill) => {
-    if (!acc[skill.category]) acc[skill.category] = [];
-    acc[skill.category].push(skill);
-    return acc;
-  }, {} as Record<string, typeof skills>);
+  const [core, ...rest] = skillGroups;
 
   return (
     <PageTransition>
-      <section className="py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <span className="inline-block px-4 py-2 mb-4 text-sm font-mono text-[var(--accent-primary)] border border-[var(--border-accent)] rounded-full bg-[var(--surface)]">
-              {'<Skills />'}
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">
-              Mes <span className="gradient-text">Compétences</span>
-            </h1>
-            <p className="text-[var(--foreground-muted)] max-w-2xl mx-auto text-lg">
-              Un mix de compétences Data, No-Code et IA pour transformer vos données en valeur business.
-            </p>
-          </motion.div>
+      <PageHeader
+        title="Compétences"
+        intro="Une double compétence : la maîtrise des risques et du contrôle interne d’un côté, la data et l’IA de l’autre pour les rendre plus rapides et plus fiables."
+      />
 
-          {/* Skills by Category */}
-          <div className="space-y-16">
-            {Object.entries(groupedSkills).map(([category, categorySkills], categoryIndex) => (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: categoryIndex * 0.1, duration: 0.5 }}
-              >
-                {/* Category Header */}
-                <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
-                  <div 
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ 
-                      background: `${categoryLabels[category].color}15`,
-                      border: `1px solid ${categoryLabels[category].color}30`
-                    }}
-                  >
-                    <div 
-                      className="w-3 h-3 rounded-full"
-                      style={{ background: categoryLabels[category].color }}
-                    />
-                  </div>
-                  <div>
-                    <h2 
-                      className="text-xl font-bold"
-                      style={{ color: categoryLabels[category].color }}
-                    >
-                      {categoryLabels[category].label}
-                    </h2>
-                    <p className="text-sm text-[var(--foreground-muted)]">
-                      {categoryLabels[category].description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Skills Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {categorySkills.map((skill, index) => {
-                    const Icon = skillIcons[skill.name] || Code2;
-                    return (
-                      <motion.div
-                        key={skill.name}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: categoryIndex * 0.1 + index * 0.05 }}
-                        whileHover={{ 
-                          scale: 1.03,
-                          borderColor: categoryLabels[category].color
-                        }}
-                        className="group glass-card p-4 flex items-center gap-3 cursor-default"
-                      >
-                        <Icon 
-                          className="w-5 h-5 shrink-0"
-                          style={{ color: categoryLabels[category].color }}
-                        />
-                        <span className="font-medium text-[var(--foreground)] truncate">
-                          {skill.name}
-                        </span>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            ))}
+      <div className="mx-auto grid max-w-6xl gap-4 px-6 md:grid-cols-2">
+        {/* Le cœur de métier, mis en avant */}
+        <section className="rounded-[1.25rem] bg-ink p-8 text-white md:col-span-2 md:p-12" aria-labelledby={`g-${core.category}`}>
+          <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h2 id={`g-${core.category}`} className="text-4xl md:text-5xl">
+                {core.label}
+              </h2>
+              <p className="mt-3 text-white/60">{core.description}</p>
+            </div>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {core.items.map((it) => (
+                <li key={it} className="flex items-center gap-3 border-b border-white/10 py-4 text-lg">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgb(43_69_245_/_0.3)]" aria-hidden="true" />
+                  {it}
+                </li>
+              ))}
+            </ul>
           </div>
+        </section>
 
-          {/* Certifications Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-            className="mt-24"
-          >
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-2">
-                <span className="gradient-text">Certifications & Diplômes</span>
-              </h2>
-              <p className="text-[var(--foreground-muted)]">
-                Formations complémentaires validées
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {certifications.map((cert, index) => (
-                <motion.div
-                  key={cert.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 + index * 0.1 }}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  className="glass-card p-6 text-center"
-                >
-                  <div className="text-3xl font-bold text-[var(--accent-primary)] mb-2">
-                    {cert.name}
-                  </div>
-                  <div className="text-sm text-[var(--foreground-muted)] mb-3">
-                    {cert.description}
-                  </div>
-                  <div className="inline-block px-3 py-1 text-xs font-mono rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground-subtle)]">
-                    {cert.year}
-                  </div>
-                </motion.div>
+        {rest.map((g) => (
+          <section key={g.category} className="panel p-7 md:p-8" aria-labelledby={`g-${g.category}`}>
+            <h2 id={`g-${g.category}`} className="text-2xl md:text-3xl">
+              {g.label}
+            </h2>
+            <p className="mt-2 text-ink-2">{g.description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {g.items.map((it) => (
+                <li key={it} className="rounded-lg bg-bg px-3 py-1.5 text-[0.95rem] shadow-[inset_0_0_0_1px_var(--line)]">
+                  {it}
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </section>
+        ))}
 
-          {/* Interests Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.5 }}
-            className="mt-24"
-          >
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold mb-2">
-                <span className="gradient-text">Centres d'intérêt</span>
-              </h2>
-              <p className="text-[var(--foreground-muted)]">
-                Ce qui me passionne au quotidien
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {interests.map((interest, index) => (
-                <motion.div
-                  key={interest.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.8 + index * 0.05 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent-secondary)] transition-all duration-300"
-                >
-                  <span className="text-xl">{interest.emoji}</span>
-                  <span className="font-medium">{interest.name}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Water-polo highlight */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="max-w-2xl mx-auto"
-            >
-              <div className="glass-card p-6 md:p-8 text-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-secondary)]/5 to-transparent" />
-                <div className="relative z-10">
-                  <div className="text-4xl mb-4">🏆</div>
-                  <h3 className="text-xl font-bold text-[var(--accent-secondary)] mb-2">
-                    3x Champion Île-de-France
-                  </h3>
-                  <p className="text-[var(--foreground-muted)]">
-                    Water-polo • 12 ans de compétition • Capitaine d'équipe
-                  </p>
-                  <div className="mt-4 flex items-center justify-center gap-4 text-sm text-[var(--foreground-subtle)]">
-                    <span>🤽 Compétition</span>
-                    <span>👥 Leadership</span>
-                    <span>🎯 Persévérance</span>
+        <section className="panel p-7 md:p-8" aria-labelledby="langues">
+          <h2 id="langues" className="text-2xl md:text-3xl">
+            Langues
+          </h2>
+          <ul className="mt-6 space-y-4">
+            {languages.map((l) => {
+              // Échelle du CECRL : A1 à C2, la langue maternelle remplit tout
+              const filled = { 'Langue maternelle': 6, C2: 6, C1: 5, B2: 4, B1: 3, A2: 2, A1: 1 }[l.level] ?? 0;
+              return (
+                <li key={l.name}>
+                  <div className="flex justify-between">
+                    <span className="font-semibold">{l.name}</span>
+                    <span className="text-ink-2">{l.level}</span>
                   </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+                  <div className="mt-2 grid grid-cols-6 gap-1" aria-hidden="true">
+                    {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((lvl, i) => (
+                      <span key={lvl} className={`h-1.5 rounded-full ${i < filled ? 'bg-accent' : 'bg-accent-soft'}`} />
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="panel p-7 md:p-8" aria-labelledby="certifs">
+          <h2 id="certifs" className="text-2xl md:text-3xl">
+            Certifications
+          </h2>
+          <ul className="mt-6 divide-y divide-line">
+            {certifications.map((c) => (
+              <li key={c.name} className="flex items-baseline justify-between gap-6 py-3">
+                <span>
+                  <span className="font-semibold">{c.name}</span>
+                  <span className="block text-sm text-ink-2">{c.description}</span>
+                </span>
+                <span className="tnum text-ink-3">{c.year}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </PageTransition>
   );
 }
